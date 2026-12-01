@@ -125,33 +125,23 @@ section[id] { scroll-margin-top: 84px; }
 }
 .nav__links a:hover { opacity: 1; }
 .nav__links a:hover::after { width: 100%; }
-.nav__links .nav__order {
-  border: 1px solid currentColor; padding: 9px 16px; margin: -10px 0; opacity: 1;
-  font-weight: 600; letter-spacing: 0.14em;
-  transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.25s var(--ease);
+.nav__cta { display: flex; align-items: center; gap: 10px; }
+.nav__order,
+.nav__book {
+  font-family: var(--sans); font-size: 0.74rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+  padding: 9px 18px; border: 1px solid var(--cream);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.25s var(--ease);
 }
-.nav__links .nav__order::after { display: none; }
-.nav__links .nav__order:hover { background: var(--cream); color: var(--black); border-color: var(--cream); transform: translateY(-1px); }
-.nav.scrolled .nav__links .nav__order:hover { background: var(--black); color: var(--cream); border-color: var(--black); }
-
-.nav__cta { display: flex; align-items: center; gap: 12px; }
-.nav__book,
-.nav__buy,
-.nav__find {
-  font-family: var(--sans); font-size: 0.76rem; font-weight: 600;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  padding: 11px 20px; background: var(--cream); color: var(--black); white-space: nowrap;
-  transition: background 0.35s var(--ease), color 0.35s var(--ease), transform 0.25s var(--ease);
-}
-.nav__book:hover,
-.nav__buy:hover,
-.nav__find:hover { transform: translateY(-1px); background: var(--white); }
-.nav.scrolled .nav__book,
-.nav.scrolled .nav__buy,
-.nav.scrolled .nav__find { background: var(--black); color: var(--cream); }
-.nav.scrolled .nav__book:hover,
-.nav.scrolled .nav__buy:hover,
-.nav.scrolled .nav__find:hover { background: var(--near); }
+/* Primary: Book Us (solid). Secondary: Order Pints (outline). */
+.nav__book { background: var(--cream); color: var(--black); }
+.nav__order { background: transparent; color: var(--cream); }
+.nav__book:hover { transform: translateY(-1px); background: var(--white); border-color: var(--white); }
+.nav__order:hover { transform: translateY(-1px); background: var(--cream); color: var(--black); }
+.nav.scrolled .nav__book { background: var(--black); color: var(--cream); border-color: var(--black); }
+.nav.scrolled .nav__book:hover { background: var(--near); border-color: var(--near); }
+.nav.scrolled .nav__order { color: var(--black); border-color: var(--black); }
+.nav.scrolled .nav__order:hover { background: var(--black); color: var(--cream); }
 
 .nav__toggle { display: none; flex-direction: column; gap: 6px; background: none; border: none; cursor: pointer; padding: 6px; }
 .nav__toggle span { width: 26px; height: 1.5px; background: currentColor; transition: 0.3s var(--ease); }
@@ -637,16 +627,14 @@ section[id] { scroll-margin-top: 84px; }
   }
   .nav__links.open { display: flex; transform: none; }
   .nav__links a { font-size: 1rem; }
-  .nav__links .nav__order { margin: 0; align-self: flex-start; }
-  .nav.scrolled .nav__links .nav__order:hover, .nav__links .nav__order:hover { background: var(--cream); color: var(--black); border-color: var(--cream); }
   .nav__toggle { display: flex; z-index: 101; margin-left: 18px; }
   .nav__toggle.active span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
   .nav__toggle.active span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
 }
 
-/* Phones: Book Us is the headline button; Wholesale + Shop Pints move into the drawer. */
+/* Phones: Book Us is the only button in the bar; Order Pints moves into the drawer. */
 @media (max-width: 760px) {
-  .nav__buy, .nav__find { display: none; }
+  .nav__cta .nav__order { display: none; }
   .nav__links .nav__links-extra { display: inline; }
 }
 @media (max-width: 400px) {
