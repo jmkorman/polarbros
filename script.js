@@ -88,7 +88,7 @@ document.querySelectorAll('.index__cta[data-interest]').forEach((cta) =>
   const select = document.getElementById('interest');
   if (!form || !select) return;
   const groups = form.querySelectorAll('.form__group');
-  const subject = form.querySelector('input[name="_subject"]');
+  const subject = form.querySelector('input[name="subject"]');
   const subjects = {
     'Wholesale': 'New wholesale inquiry',
     'Private Event': 'New private event inquiry',
@@ -114,13 +114,12 @@ document.querySelectorAll('.index__cta[data-interest]').forEach((cta) =>
   select.addEventListener('change', update);
   update();
 
-  // Send in the background via FormSubmit's AJAX endpoint. A normal POST lands
-  // visitors on FormSubmit's slow "Almost there" CAPTCHA page, and the email is
-  // only sent if they finish it. If AJAX fails, fall back to the normal POST.
+  // Send in the background (Web3Forms JSON API), then go to the thanks page.
+  // If that fails, fall back to a normal POST (Web3Forms redirects to thanks.html).
   const btn = form.querySelector('button[type="submit"]');
   const note = form.querySelector('.form__note');
-  const ajaxUrl = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
-  const nextUrl = (form.querySelector('input[name="_next"]') || {}).value || 'thanks.html';
+  const ajaxUrl = form.action;
+  const nextUrl = (form.querySelector('input[name="redirect"]') || {}).value || 'thanks.html';
   let sending = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -130,9 +129,9 @@ document.querySelectorAll('.index__cta[data-interest]').forEach((cta) =>
     const noteText = note && note.textContent;
     btn.disabled = true;
     btn.textContent = 'Sending…';
-    if (note) note.textContent = 'This can take up to a minute. Please keep this page open.';
+    if (note) note.textContent = 'One moment…';
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 90000);
+    const timer = setTimeout(() => ctrl.abort(), 30000);
     try {
       const res = await fetch(ajaxUrl, {
         method: 'POST',
@@ -141,7 +140,7 @@ document.querySelectorAll('.index__cta[data-interest]').forEach((cta) =>
         signal: ctrl.signal,
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && String(data.success) === 'true') {
+      if (res.ok && (data.success === true || String(data.success) === 'true')) {
         window.location.href = nextUrl;
         return;
       }
