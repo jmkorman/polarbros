@@ -113,6 +113,49 @@ document.querySelectorAll('.index__cta[data-interest]').forEach((cta) =>
 
   select.addEventListener('change', update);
   update();
+
+  // Send in the background via FormSubmit's AJAX endpoint. A normal POST lands
+  // visitors on FormSubmit's slow "Almost there" CAPTCHA page, and the email is
+  // only sent if they finish it. If AJAX fails, fall back to the normal POST.
+  const btn = form.querySelector('button[type="submit"]');
+  const note = form.querySelector('.form__note');
+  const ajaxUrl = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+  const nextUrl = (form.querySelector('input[name="_next"]') || {}).value || 'thanks.html';
+  let sending = false;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    sending = true;
+    const btnText = btn.textContent;
+    const noteText = note && note.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    if (note) note.textContent = 'This can take up to a minute. Please keep this page open.';
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 90000);
+    try {
+      const res = await fetch(ajaxUrl, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+        signal: ctrl.signal,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && String(data.success) === 'true') {
+        window.location.href = nextUrl;
+        return;
+      }
+      throw new Error(data.message || 'Send failed');
+    } catch (err) {
+      btn.textContent = btnText;
+      if (note) note.textContent = noteText;
+      btn.disabled = false;
+      sending = false;
+      HTMLFormElement.prototype.submit.call(form);
+    } finally {
+      clearTimeout(timer);
+    }
+  });
 })();
 
 // --- Hero particle fog (canvas), reacts to scroll ---

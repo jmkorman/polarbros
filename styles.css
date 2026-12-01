@@ -732,3 +732,6 @@ section[id] { scroll-margin-top: 84px; }
   .promo__img { max-height: 30vh; }
 }
 @media (prefers-reduced-motion: reduce) { .promo, .promo__card { transition: none; } }
+
+/* Contact form: sending state (AJAX submit) */
+.form button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
