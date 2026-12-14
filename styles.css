@@ -143,7 +143,8 @@ section[id] { scroll-margin-top: 84px; }
 .nav.scrolled .nav__order { color: var(--black); border-color: var(--black); }
 .nav.scrolled .nav__order:hover { background: var(--black); color: var(--cream); }
 
-.nav__toggle { display: none; flex-direction: column; gap: 6px; background: none; border: none; cursor: pointer; padding: 6px; }
+.nav__toggle { display: none; flex-direction: column; gap: 6px; background: none; border: none; cursor: pointer; padding: 6px; color: inherit; }
+.nav__toggle.active { color: var(--cream); } /* the open drawer is always dark, even under the light scrolled bar */
 .nav__toggle span { width: 26px; height: 1.5px; background: currentColor; transition: 0.3s var(--ease); }
 
 /* ---------- Hero ---------- */
